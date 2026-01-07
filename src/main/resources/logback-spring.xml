@@ -1,0 +1,35 @@
+<configuration>
+
+    <property name="LOG_PATH" value="logs"/>
+    <property name="LOG_FILE" value="${LOG_PATH}/app.log"/>    
+        <!-- Spring Boot default console colors -->
+    <!-- <include resource="org/springframework/boot/logging/logback/base.xml"/> -->
+
+     <!-- ================= CONSOLE ================= -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>
+                <!-- %d{HH:mm:ss.SSS} %-5level [%thread]  %logger{36} trace.id=%X{trace.id} transaction.id=%X{transaction.id} span.id=%X{span.id} - %msg%n -->
+                %d{HH:mm:ss.SSS} %-5level [%thread]  %logger{36} - %msg%n
+            </pattern>
+        </encoder>
+    </appender>
+
+    <!-- DOSYA APPENDER -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_FILE}</file>
+        <encoder class="co.elastic.logging.logback.EcsEncoder"/>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/app.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+
+</configuration>

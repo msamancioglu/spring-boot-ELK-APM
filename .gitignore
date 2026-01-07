@@ -1,0 +1,14 @@
+logs/
+apm/
+*.log
+*.tmp
+*.bak
+*.swp
+*.class
+*.jar
+*.war
+*.iml
+
+.gradle/
+build/
+.vscode/
